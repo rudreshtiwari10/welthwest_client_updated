@@ -694,7 +694,7 @@ const NextGenChatPage: React.FC = () => {
               </div>
             ))}
 
-            {isLoading && <WelthThinking />}
+            {isLoading && <WelthThinking query={messages[messages.length - 1]?.sender === 'user' ? messages[messages.length - 1]?.text : ''} />}
 
             {error && (
               <div className="rounded-md border border-rose-500/40 bg-rose-50 dark:bg-rose-900/10 p-4">
