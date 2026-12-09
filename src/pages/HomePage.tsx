@@ -818,7 +818,7 @@ const HomePage: React.FC = () => {
                 {/* WelthAI Chat Video - Left Side */}
                 <div className="bg-gradient-to-br from-secondary-50 to-secondary-100 dark:from-secondary-900/20 dark:to-secondary-800/20 p-6 lg:p-8 flex items-center justify-center order-2 lg:order-1">
                   <FeatureVideo
-                    src={VIDEO_URLS.WELTHAI_CHAT}
+                    src=""
                     poster={POSTER_URLS.WELTHAI_CHAT}
                     alt="WelthAI Chat Demo"
                     className="w-full max-w-md aspect-video"

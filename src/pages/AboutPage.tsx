@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { usePageMeta } from '../hooks/usePageMeta';
+import { cloudinaryUrl } from '../utils/cloudinary';
 
 const pad = (i: number) => String(i + 1).padStart(2, '0');
 
@@ -35,8 +36,7 @@ interface Member {
   role: string;
   tagline: string;
   status: string;
-  photo: string; // base name in /public/images
-  photoFallback: string;
+  photo: string; // Cloudinary public ID
   accent: Accent;
   stats: { v: string; k: string }[];
   bio: string;
@@ -54,8 +54,7 @@ const TEAM: Member[] = [
     role: 'Founder & CEO',
     tagline: 'IIT Tirupati · Fintech | Developer',
     status: 'Building now',
-    photo: 'kunalimage-md',
-    photoFallback: '/images/kunalimage.jpeg',
+    photo: 'frontend/kunal-team-photo',
     accent: 'primary',
     stats: [
       { v: '3+', k: 'Years Exp' },
@@ -81,8 +80,7 @@ const TEAM: Member[] = [
     role: 'Co-Developer',
     tagline: 'Full Stack Developer',
     status: 'Shipping now',
-    photo: 'rudreshimage-md',
-    photoFallback: '/images/rudreshimage.png',
+    photo: 'frontend/rudresh-team-photo',
     accent: 'secondary',
     stats: [
       { v: '5+', k: 'Languages' },
@@ -189,16 +187,12 @@ const Portrait: React.FC<{ m: Member }> = ({ m }) => (
     </div>
 
     <div className={`rounded-full p-1 bg-gradient-to-br ${accentRing[m.accent]}`}>
-      <picture>
-        <source type="image/avif" srcSet={`/images/${m.photo}.avif`} />
-        <source type="image/webp" srcSet={`/images/${m.photo}.webp`} />
-        <img
-          src={m.photoFallback}
-          alt={m.name.join(' ')}
-          loading="lazy"
-          className="block w-40 h-40 md:w-48 md:h-48 rounded-full object-cover border-4 border-white dark:border-dark-300"
-        />
-      </picture>
+      <img
+        src={cloudinaryUrl(m.photo, 400)}
+        alt={m.name.join(' ')}
+        loading="lazy"
+        className="block w-40 h-40 md:w-48 md:h-48 rounded-full object-cover border-4 border-white dark:border-dark-300"
+      />
     </div>
 
     <div className="text-center">
@@ -396,7 +390,7 @@ const AboutPage: React.FC = () => {
                 <div className={`font-black text-sm pl-1 ${accentText[m.accent]}`}>{m.no}</div>
                 <div className="flex items-center gap-4 min-w-0">
                   <img
-                    src={m.photoFallback}
+                    src={cloudinaryUrl(m.photo, 88)}
                     alt=""
                     className="hidden sm:block w-11 h-11 rounded-full object-cover flex-shrink-0"
                   />

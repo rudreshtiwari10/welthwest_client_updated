@@ -12,6 +12,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { usePageMeta } from '../../hooks/usePageMeta';
+import { cloudinaryUrl } from '../../utils/cloudinary';
 
 // ── Config ────────────────────────────────────────────────────────────────
 
@@ -141,10 +142,10 @@ const BOT_FEATURES: Feature[] = [
 ];
 
 const GALLERY = [
-  { label: 'Chart trading panel',  src: '/images/WC1.png' },
-  { label: 'Option chain on chart', src: '/images/wc2.png' },
-  { label: 'Split chart layout',    src: '/images/wc3.png' },
-  { label: 'Backtest replay',       src: '/images/wc4.png' },
+  { label: 'Chart trading panel',  src: cloudinaryUrl('frontend/wc1') },
+  { label: 'Option chain on chart', src: cloudinaryUrl('frontend/wc2') },
+  { label: 'Split chart layout',    src: cloudinaryUrl('frontend/wc3') },
+  { label: 'Backtest replay',       src: cloudinaryUrl('frontend/wc4') },
 ];
 
 const BROKERS = [

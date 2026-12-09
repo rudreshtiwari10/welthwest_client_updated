@@ -34,36 +34,21 @@ const OptimizedImage: React.FC<OptimizedImageProps> = ({
   const [currentSrc, setCurrentSrc] = useState(placeholder || '');
   const imgRef = useRef<HTMLImageElement>(null);
 
-  // Generate optimized source URLs
-  const getOptimizedSources = (originalSrc: string) => {
-    const pathParts = originalSrc.split('/');
-    const filename = pathParts[pathParts.length - 1];
-    const basePath = pathParts.slice(0, -1).join('/');
-    const [name, extension] = filename.split('.');
-    
-    return {
-      avif: `${basePath}/${name}.avif`,
-      webp: `${basePath}/${name}.webp`,
-      original: originalSrc
-    };
-  };
-
-  const sources = getOptimizedSources(src);
-
+  // Cloudinary URLs already carry f_auto -- it picks avif/webp/jpeg per
+  // browser via the Accept header server-side, so there's no local sibling
+  // file to derive or preload separately like the old pipeline needed.
   useEffect(() => {
     if (priority && imgRef.current) {
-      // Preload critical images
       const link = document.createElement('link');
       link.rel = 'preload';
       link.as = 'image';
-      link.href = sources.avif;
-      link.type = 'image/avif';
+      link.href = src;
       if (fetchPriority) {
         link.setAttribute('fetchpriority', fetchPriority);
       }
       document.head.appendChild(link);
     }
-  }, [priority, sources.avif, fetchPriority]);
+  }, [priority, src, fetchPriority]);
 
   const handleLoad = () => {
     setIsLoaded(true);
@@ -106,22 +91,7 @@ const OptimizedImage: React.FC<OptimizedImageProps> = ({
   }, [src, priority, loading]);
 
   return (
-    <picture className={`block ${className}`}>
-      {/* AVIF source for maximum compression */}
-      <source 
-        srcSet={currentSrc ? sources.avif : undefined}
-        type="image/avif"
-        sizes={sizes}
-      />
-      
-      {/* WebP source for better compatibility */}
-      <source 
-        srcSet={currentSrc ? sources.webp : undefined}
-        type="image/webp"
-        sizes={sizes}
-      />
-      
-      {/* Fallback image */}
+    <div className={`relative block ${className}`}>
       <img
         ref={imgRef}
         src={currentSrc || placeholder}
@@ -165,7 +135,7 @@ const OptimizedImage: React.FC<OptimizedImageProps> = ({
           </div>
         </div>
       )}
-    </picture>
+    </div>
   );
 };
 

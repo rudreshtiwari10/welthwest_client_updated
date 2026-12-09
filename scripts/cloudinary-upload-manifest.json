@@ -1,0 +1,74 @@
+[
+  {
+    "localFile": "public/images/WC1.png",
+    "publicId": "frontend/wc1",
+    "url": "https://res.cloudinary.com/wonsacqg/image/upload/v1796800380/frontend/wc1.png",
+    "resourceType": "image"
+  },
+  {
+    "localFile": "public/images/wc2.png",
+    "publicId": "frontend/wc2",
+    "url": "https://res.cloudinary.com/wonsacqg/image/upload/v1796800381/frontend/wc2.png",
+    "resourceType": "image"
+  },
+  {
+    "localFile": "public/images/wc3.png",
+    "publicId": "frontend/wc3",
+    "url": "https://res.cloudinary.com/wonsacqg/image/upload/v1796800382/frontend/wc3.png",
+    "resourceType": "image"
+  },
+  {
+    "localFile": "public/images/wc4.png",
+    "publicId": "frontend/wc4",
+    "url": "https://res.cloudinary.com/wonsacqg/image/upload/v1796800386/frontend/wc4.png",
+    "resourceType": "image"
+  },
+  {
+    "localFile": "public/images/kunal-builds-ai-logo.jpeg",
+    "publicId": "frontend/founder-photo",
+    "url": "https://res.cloudinary.com/wonsacqg/image/upload/v1796800387/frontend/founder-photo.jpg",
+    "resourceType": "image"
+  },
+  {
+    "localFile": "public/images/kunalimage.jpeg",
+    "publicId": "frontend/kunal-team-photo",
+    "url": "https://res.cloudinary.com/wonsacqg/image/upload/v1796800388/frontend/kunal-team-photo.jpg",
+    "resourceType": "image"
+  },
+  {
+    "localFile": "public/images/rudreshimage.png",
+    "publicId": "frontend/rudresh-team-photo",
+    "url": "https://res.cloudinary.com/wonsacqg/image/upload/v1796800395/frontend/rudresh-team-photo.png",
+    "resourceType": "image"
+  },
+  {
+    "localFile": "public/images/ai-analysis-poster.avif",
+    "publicId": "frontend/ai-analysis-poster",
+    "url": "https://res.cloudinary.com/wonsacqg/image/upload/v1796800396/frontend/ai-analysis-poster.avif",
+    "resourceType": "image"
+  },
+  {
+    "localFile": "public/images/backtesting-poster.avif",
+    "publicId": "frontend/backtesting-poster",
+    "url": "https://res.cloudinary.com/wonsacqg/image/upload/v1796800396/frontend/backtesting-poster.avif",
+    "resourceType": "image"
+  },
+  {
+    "localFile": "public/images/welthai-chat-poster.avif",
+    "publicId": "frontend/welthai-chat-poster",
+    "url": "https://res.cloudinary.com/wonsacqg/image/upload/v1796800397/frontend/welthai-chat-poster.avif",
+    "resourceType": "image"
+  },
+  {
+    "localFile": "public/videos/ai-analysis-demo.mp4",
+    "publicId": "frontend/ai-analysis-demo",
+    "url": "https://res.cloudinary.com/wonsacqg/video/upload/v1796800403/frontend/ai-analysis-demo.mp4",
+    "resourceType": "video"
+  },
+  {
+    "localFile": "public/videos/backtesting-demo.mp4",
+    "publicId": "frontend/backtesting-demo",
+    "url": "https://res.cloudinary.com/wonsacqg/video/upload/v1796800425/frontend/backtesting-demo.mp4",
+    "resourceType": "video"
+  }
+]

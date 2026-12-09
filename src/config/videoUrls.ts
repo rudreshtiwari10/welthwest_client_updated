@@ -1,25 +1,17 @@
-// Sanitize base and warn if missing
-const rawBase = process.env.REACT_APP_VIDEO_CDN_URL || '';
-const CDN_BASE = rawBase.trim().replace(/\/$/, '');
+import { cloudinaryVideoUrl, cloudinaryUrl } from '../utils/cloudinary';
 
-if (!CDN_BASE) {
-  // CDN URL not set, using local files
-} else {
-  // CDN URL configured
-}
-// Build safe paths (encode spaces/special chars)
-const encodePath = (p: string): string => p.split('/').map(encodeURIComponent).join('/');
-
+// WELTHAI_CHAT has no demo video -- never recorded, not sourced now (see
+// FeatureVideo usage on the homepage: a missing src just leaves the poster
+// showing, no video element is rendered).
 export const VIDEO_URLS = {
-  AI_ANALYSIS: `${CDN_BASE}/${encodePath('videos/market Analysis.mp4')}`,
-  WELTHAI_CHAT: `${CDN_BASE}/${encodePath('videos/welthai-chat-demo.mp4')}`,
-  BACKTESTING: `${CDN_BASE}/${encodePath('videos/backtest_small.mp4')}`,
+  AI_ANALYSIS: cloudinaryVideoUrl('frontend/ai-analysis-demo'),
+  BACKTESTING: cloudinaryVideoUrl('frontend/backtesting-demo'),
 };
 
 export const POSTER_URLS = {
-  AI_ANALYSIS: '/images/ai-analysis-poster.avif',
-  WELTHAI_CHAT: '/images/welthai-chat-poster.avif',
-  BACKTESTING: '/images/backtesting-poster.avif',
+  AI_ANALYSIS: cloudinaryUrl('frontend/ai-analysis-poster'),
+  WELTHAI_CHAT: cloudinaryUrl('frontend/welthai-chat-poster'),
+  BACKTESTING: cloudinaryUrl('frontend/backtesting-poster'),
 };
 
 

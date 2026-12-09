@@ -1,12 +1,14 @@
 // All copy for the homepage Services + Founder sections lives here.
 // Edit this file to change text, stats, links or the featured video.
 
+import { cloudinaryUrl } from '../utils/cloudinary';
+
 export const FOUNDER_SITE = 'https://kunal.welthwest.com';
 
 export const YOUTUBE = {
   channelUrl: 'https://www.youtube.com/@KunalBuildsAI',
   channelHandle: '@KunalBuildsAI',
-  logo: '/images/kunal-builds-ai-logo.jpeg',
+  logo: cloudinaryUrl('frontend/founder-photo'),
   subscribeUrl: 'https://www.youtube.com/@KunalBuildsAI?sub_confirmation=1',
   featuredVideo: {
     id: 'x4q7NTtVtoo',
@@ -67,7 +69,7 @@ export const STATS = [
 
 export const CREDENTIALS = ['🎓 IIT Tirupati', '🏦 Ex-Financial Institution', '🚀 Founder, WelthWest'];
 
-export const FOUNDER_PHOTO = '/images/kunal-builds-ai-logo.jpeg';
+export const FOUNDER_PHOTO = cloudinaryUrl('frontend/founder-photo');
 
 export const SOCIALS = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/kunal-kumar-25418119a/' },
