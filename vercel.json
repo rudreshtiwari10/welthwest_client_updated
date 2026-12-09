@@ -12,12 +12,12 @@
     { "source": "/backtest", "destination": "/welth-lab", "statusCode": 301 }
   ],
   "rewrites": [
-    { "source": "/news", "destination": "https://welth-news-client.vercel.app/news" },
-    { "source": "/news/:path*", "destination": "https://welth-news-client.vercel.app/news/:path*" },
-    { "source": "/blogs", "destination": "https://welth-news-client.vercel.app/blogs" },
-    { "source": "/blogs/:path*", "destination": "https://welth-news-client.vercel.app/blogs/:path*" },
-    { "source": "/sitemap.xml", "destination": "https://welth-news-client.vercel.app/sitemap.xml" },
-    { "source": "/robots.txt", "destination": "https://welth-news-client.vercel.app/robots.txt" }
+    { "source": "/news", "destination": "https://welth-news-client-coral.vercel.app/news" },
+    { "source": "/news/:path*", "destination": "https://welth-news-client-coral.vercel.app/news/:path*" },
+    { "source": "/blogs", "destination": "https://welth-news-client-coral.vercel.app/blogs" },
+    { "source": "/blogs/:path*", "destination": "https://welth-news-client-coral.vercel.app/blogs/:path*" },
+    { "source": "/sitemap.xml", "destination": "https://welth-news-client-coral.vercel.app/sitemap.xml" },
+    { "source": "/robots.txt", "destination": "https://welth-news-client-coral.vercel.app/robots.txt" }
   ],
   "headers": [
     {
