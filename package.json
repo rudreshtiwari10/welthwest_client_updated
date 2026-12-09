@@ -34,8 +34,8 @@
   },
   "scripts": {
     "start": "react-scripts start",
-    "build": "GENERATE_SOURCEMAP=false react-scripts build && node scripts/prerenderMeta.js",
-    "build:prod": "react-scripts build && node scripts/prerenderMeta.js",
+    "build": "CI=false GENERATE_SOURCEMAP=false react-scripts build && node scripts/prerenderMeta.js",
+    "build:prod": "CI=false react-scripts build && node scripts/prerenderMeta.js",
     "build:analyze": "npm run build && npx webpack-bundle-analyzer build/static/js/*.js",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
