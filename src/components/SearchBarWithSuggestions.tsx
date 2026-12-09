@@ -1,8 +1,17 @@
 import React, { useState, useEffect, useRef, useCallback, ChangeEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { debounce } from 'lodash';
 import TypewriterInput from './TypewriterInput';
 import { API_URL } from '../services/api';
+
+function debounce<Args extends unknown[]>(fn: (...args: Args) => void, waitMs: number) {
+  let timeoutId: ReturnType<typeof setTimeout>;
+  const debounced = (...args: Args) => {
+    clearTimeout(timeoutId);
+    timeoutId = setTimeout(() => fn(...args), waitMs);
+  };
+  debounced.cancel = () => clearTimeout(timeoutId);
+  return debounced;
+}
 
 interface SearchSuggestion {
   symbol: string;
