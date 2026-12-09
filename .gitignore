@@ -22,8 +22,8 @@ out/
 .DS_Store
 Thumbs.db
 
-# Lock files (optional, if using one preferred)
-package-lock.json
+# Lock files -- package-lock.json IS committed (see below); only ignore
+# lockfiles for package managers this repo doesn't use.
 yarn.lock
 pnpm-lock.yaml
 
