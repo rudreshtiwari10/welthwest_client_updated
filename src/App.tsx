@@ -10,6 +10,7 @@ import RegisterPage from './pages/RegisterPage';
 import ProfilePage from './pages/ProfilePage';
 import AboutPage from './pages/AboutPage';
 import BacktestIndiaPage from './pages/BacktestIndiaPage';
+import LeaderboardRunPage from './pages/LeaderboardRunPage';
 import PricingLaunchingSoon from './pages/PricingLaunchingSoon';
 import Premium from './pages/Premium';
 import PaymentSuccess from './pages/PaymentSuccess';
@@ -206,6 +207,7 @@ const AppWithRouter: React.FC = () => {
                 {/* /welth-lab is the only backtesting route; /backtest, /backtest-beta,
                     /backtesting-beta, and /backtest-india 301-redirect here (see vercel.json) */}
                 <Route path="/welth-lab" element={<BacktestIndiaPage />} />
+                <Route path="/welth-lab/leaderboard/:id" element={<LeaderboardRunPage />} />
                 <Route path="/welth-ai-assistant" element={<NextGenChatPage />} />
                 <Route path="/ai-screener" element={<AIScreenerPage />} />
                 <Route path="/about" element={<AboutPage />} />

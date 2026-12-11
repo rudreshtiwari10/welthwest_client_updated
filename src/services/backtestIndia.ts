@@ -7,6 +7,37 @@
 
 import { API_URL } from './api';
 
+/* ── Leaderboard ───────────────────────────────────────────────────── */
+
+export interface LeaderboardCard {
+  rank: number;
+  id: string;
+  strategy_name: string;
+  symbols: string[];
+  owner: string;
+  backtest: {
+    net_total_return: number | null;
+    net_cagr: number | null;
+    max_drawdown: number | null;
+    total_trades: number | null;
+    start: string | null;
+    end: string | null;
+  };
+  live: {
+    since: string | null;
+    return: number | null;
+    as_of: string | null;
+    refreshed_at: string | null;
+    status: string;
+  };
+}
+
+export interface LeaderboardResponse {
+  cards: LeaderboardCard[];
+  market_open: boolean;
+  refresh_minutes: number;
+}
+
 /* ── Catalogue types ─────────────────────────────────────────────────── */
 
 export interface IndicatorSpec {
@@ -370,6 +401,21 @@ export const backtestIndiaService = {
       headers: authHeaders(),
       credentials: 'include',
       body: JSON.stringify(request),
+    }));
+  },
+
+  async leaderboard(): Promise<LeaderboardResponse> {
+    return handle<LeaderboardResponse>(
+      await fetch(`${BASE}/leaderboard`, { credentials: 'include' })
+    );
+  },
+
+  /** Run a ranked strategy up to today. The server never returns its settings. */
+  async runLeaderboard(id: string): Promise<BacktestReport> {
+    return handle<BacktestReport>(await fetch(`${BASE}/leaderboard/${encodeURIComponent(id)}/run`, {
+      method: 'POST',
+      headers: authHeaders(),
+      credentials: 'include',
     }));
   },
 

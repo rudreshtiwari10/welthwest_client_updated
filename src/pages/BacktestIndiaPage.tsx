@@ -20,6 +20,7 @@ import {
   AiFillResult, BacktestReport, Catalogue, RunRequest, StrategyGraph, backtestIndiaService,
 } from '../services/backtestIndia';
 import { ResultsView } from '../components/backtestIndia/ResultsView';
+import BacktestLeaderboard from '../components/home/BacktestLeaderboard';
 import { Card, Pill } from '../components/backtestIndia/viz';
 
 import {
@@ -550,7 +551,11 @@ const BacktestIndiaPage: React.FC = () => {
       <ResultsTransition show={showResultsTransition} onDone={() => setShowResultsTransition(false)} />
       <PageHeader catalogue={catalogue} />
 
-      <nav className="mt-10 flex gap-1 border-b border-gray-200 dark:border-gray-700/70">
+      <div className="mt-10">
+        <BacktestLeaderboard compact />
+      </div>
+
+      <nav className="mt-4 flex gap-1 border-b border-gray-200 dark:border-gray-700/70">
         {(['builder', 'results'] as const).map((v) => (
           <button
             key={v}
