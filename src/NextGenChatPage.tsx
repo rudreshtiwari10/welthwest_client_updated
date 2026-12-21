@@ -298,7 +298,7 @@ const NextGenChatPage: React.FC = () => {
   const firstName = user?.first_name || user?.username || 'trader';
 
   return (
-    <div className="flex flex-col h-[calc(100vh-8rem)] md:h-[calc(100vh-4rem)] relative bg-light-bg-secondary dark:bg-dark-200 text-gray-900 dark:text-white">
+    <div className="season-fit-h flex flex-col h-[calc(100vh-8rem)] md:h-[calc(100vh-4rem)] relative bg-light-bg-secondary dark:bg-dark-200 text-gray-900 dark:text-white">
       <ChatIntro show={showIntro} onDone={() => setShowIntro(false)} />
       {user && (
         <UsageIndicator

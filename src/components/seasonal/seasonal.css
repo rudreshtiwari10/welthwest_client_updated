@@ -1,0 +1,336 @@
+/* Seasonal layer. Every rule is scoped to html[data-season] or a .season-* class,
+   so with no active season none of this touches the normal site. */
+
+:root {
+  --season-bar-h: 0px;
+}
+
+/* ---------- Promo bar (fixed above the navbar) ---------- */
+.season-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 36px; /* keep in sync with BAR_HEIGHT in SeasonalLayer.tsx */
+  z-index: 110; /* above header (z-100) */
+  display: flex;
+  align-items: center;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  overflow: hidden;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.15) inset;
+}
+.season-bar__track {
+  flex: 1;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+.season-bar__scroll {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: season-marquee 32s linear infinite;
+}
+.season-bar:hover .season-bar__scroll {
+  animation-play-state: paused;
+}
+.season-bar__item {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 18px;
+}
+.season-bar__dot {
+  margin-left: 36px;
+  opacity: 0.6;
+  font-size: 10px;
+}
+.season-bar__cta {
+  display: flex;
+  gap: 6px;
+  padding: 0 10px;
+  flex-shrink: 0;
+}
+.season-bar__btn {
+  background: rgba(255, 255, 255, 0.95);
+  color: #7f1d1d;
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.15s ease;
+}
+.season-bar__btn:hover {
+  transform: translateY(-1px);
+}
+.season-bar__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.season-bar__btn--wa {
+  background: #25d366;
+  color: #fff;
+}
+html[data-season='newyear'] .season-bar__btn.season-bar__btn--wa {
+  color: #fff;
+}
+html[data-season='newyear'] .season-bar__btn {
+  color: #1e3a8a;
+}
+@keyframes season-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (max-width: 640px) {
+  .season-bar { font-size: 12px; }
+  .season-bar__btn { padding: 3px 9px; }
+}
+
+/* ---------- Push the fixed header / sidebar / content down by the bar ---------- */
+html[data-season] header.fixed {
+  top: var(--season-bar-h) !important;
+}
+/* Anything pinned just under the 4rem navbar (sidebars, sticky tab bars). */
+html[data-season] .fixed.top-16,
+html[data-season] .sticky.top-16 {
+  top: calc(4rem + var(--season-bar-h)) !important;
+}
+/* Full-height panels that subtract the navbar from 100vh. */
+html[data-season] .season-fit-h {
+  height: calc(100vh - 8rem - var(--season-bar-h)) !important;
+}
+@media (min-width: 768px) {
+  html[data-season] .season-fit-h {
+    height: calc(100vh - 4rem - var(--season-bar-h)) !important;
+  }
+}
+html[data-season] .season-fit-h-full {
+  height: calc(100vh - 4rem - var(--season-bar-h)) !important;
+}
+html[data-season] .season-offset-pad {
+  padding-top: calc(4rem + var(--season-bar-h)) !important;
+}
+
+/* ---------- Subtle accents ---------- */
+/* Thin festive line under the navbar. */
+html[data-season] header.fixed::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--season-accent), var(--season-accent-2), var(--season-accent));
+  opacity: 0.8;
+}
+
+/* Small greeting chip, bottom-left, out of the way of content. */
+.season-greeting {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 60;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(90deg, var(--season-accent), var(--season-accent-2));
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  pointer-events: none;
+}
+@media (max-width: 768px) {
+  .season-greeting { display: none; } /* mobile has the footer nav there */
+}
+
+/* Feature buttons/cards get a gentle festive glow on hover. */
+html[data-season] .season-glow {
+  transition: box-shadow 0.25s ease;
+}
+html[data-season] .season-glow:hover {
+  box-shadow: 0 0 0 2px var(--season-accent), 0 8px 24px -6px var(--season-accent-2);
+}
+
+/* ---------- Particles ---------- */
+.season-particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5; /* behind content cards (z-10), above page background */
+  overflow: hidden;
+}
+.season-particles span {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  animation-name: season-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.season-particles--snow span {
+  background: #cbd5e1;
+  opacity: 0.7;
+}
+html.dark .season-particles--snow span {
+  background: #fff;
+  opacity: 0.55;
+}
+.season-particles--sparkle span {
+  background: radial-gradient(circle, #fde68a 0%, #eab308 60%, transparent 70%);
+  opacity: 0.8;
+}
+@keyframes season-fall {
+  0% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(14px, 55vh, 0); }
+  100% { transform: translate3d(-8px, 110vh, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .season-particles { display: none; }
+  .season-bar__scroll { animation-duration: 90s; }
+}
+
+/* ---------- Home hero ---------- */
+.season-hero-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 6px 6px 6px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+  background: linear-gradient(90deg, #b91c1c, #dc2626 45%, #15803d);
+  box-shadow: 0 6px 20px -6px rgba(220, 38, 38, 0.6);
+  animation: season-pulse 2.6s ease-in-out infinite;
+  transition: transform 0.15s ease;
+}
+.season-hero-chip:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+html[data-season='newyear'] .season-hero-chip {
+  background: linear-gradient(90deg, #1e3a8a, #a16207);
+  box-shadow: 0 6px 20px -6px rgba(234, 179, 8, 0.6);
+}
+.season-hero-chip__gift {
+  font-size: 15px;
+}
+.season-hero-chip__wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #fff;
+  color: #15803d;
+  font-size: 12px;
+}
+@keyframes season-pulse {
+  0%, 100% { box-shadow: 0 6px 20px -6px rgba(220, 38, 38, 0.55); }
+  50% { box-shadow: 0 6px 28px -2px rgba(22, 163, 74, 0.55); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .season-hero-chip { animation: none; }
+}
+html[data-season] .season-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 20;
+  background: linear-gradient(90deg, var(--season-accent), var(--season-accent-2), var(--season-accent));
+}
+.season-ornament {
+  position: absolute;
+  top: 4px;
+  left: 6px;
+  font-size: 13px;
+  line-height: 1;
+  pointer-events: none;
+  transform-origin: top center;
+  animation: season-swing 3.5s ease-in-out infinite;
+}
+@keyframes season-swing {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(8deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .season-ornament { animation: none; }
+}
+
+
+/* ================= Christmas-only extras ================= */
+
+/* Twinkling string lights hanging under the navbar (replaces the thin line). */
+html[data-season='christmas'] header.fixed::after {
+  height: 8px;
+  bottom: -8px;
+  opacity: 1;
+  background:
+    radial-gradient(circle at 12px 5px, #ef4444 0 3px, transparent 3.5px) 0 0 / 96px 8px repeat-x,
+    radial-gradient(circle at 36px 5px, #facc15 0 3px, transparent 3.5px) 0 0 / 96px 8px repeat-x,
+    radial-gradient(circle at 60px 5px, #22c55e 0 3px, transparent 3.5px) 0 0 / 96px 8px repeat-x,
+    radial-gradient(circle at 84px 5px, #3b82f6 0 3px, transparent 3.5px) 0 0 / 96px 8px repeat-x,
+    linear-gradient(#475569, #475569) 0 1px / 100% 1px no-repeat;
+  filter: drop-shadow(0 0 3px rgba(250, 204, 21, 0.55));
+  animation: season-twinkle 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes season-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+/* Soft sparkle texture over the promo bar. */
+html[data-season='christmas'] .season-bar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1.5px),
+    radial-gradient(rgba(255, 255, 255, 0.2) 1px, transparent 1.5px);
+  background-size: 34px 18px, 52px 26px;
+  background-position: 0 0, 17px 9px;
+}
+
+/* Snow resting on the top edge of the home hero box. */
+html[data-season='christmas'] .season-hero::before {
+  height: 14px;
+  background:
+    radial-gradient(ellipse 22px 10px at 50% 0, #fff 98%, transparent) 0 0 / 44px 14px repeat-x,
+    radial-gradient(ellipse 34px 12px at 50% 0, #f1f5f9 98%, transparent) 22px 0 / 68px 14px repeat-x;
+  opacity: 0.95;
+}
+html.dark[data-season='christmas'] .season-hero::before {
+  opacity: 0.85;
+}
+
+/* Hero box: faint red/green corner glow. */
+html[data-season='christmas'] .season-hero {
+  background-image:
+    radial-gradient(circle at 0% 100%, rgba(220, 38, 38, 0.10), transparent 40%),
+    radial-gradient(circle at 100% 0%, rgba(22, 163, 74, 0.10), transparent 40%);
+}
+
+/* Candy-cane stripe along the bottom of each feature button. */
+html[data-season='christmas'] .season-glow {
+  border-bottom-width: 0 !important;
+  background-image: repeating-linear-gradient(135deg, #dc2626 0 8px, #fff 8px 16px);
+  background-size: 100% 3px;
+  background-position: bottom;
+  background-repeat: no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-season='christmas'] header.fixed::after { animation: none; }
+}

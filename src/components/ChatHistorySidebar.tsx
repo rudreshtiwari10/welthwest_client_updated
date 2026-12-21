@@ -159,7 +159,7 @@ const ChatHistorySidebar: React.FC<ChatHistorySidebarProps> = ({ onSelectChat, r
       </button>
 
       {/* Sliding sidebar content */}
-      <div className={`fixed right-0 top-16 h-[calc(100vh-4rem)] transition-transform duration-300 z-20 ${isOpen ? 'translate-x-0' : 'translate-x-full'}`}>
+      <div className={`fixed right-0 top-16 h-[calc(100vh-4rem)] season-fit-h-full transition-transform duration-300 z-20 ${isOpen ? 'translate-x-0' : 'translate-x-full'}`}>
         <div className="w-72 bg-gray-900 border-l border-gray-800 shadow-lg flex flex-col h-full">
           {/* Header with Close Button and New Chat Button */}
           <div className="p-4 border-b border-gray-700">

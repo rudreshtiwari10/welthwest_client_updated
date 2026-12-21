@@ -59,6 +59,7 @@ import { useNotificationTracking } from './hooks/useNotificationTracking';
 import PrivateRoute from './components/PrivateRoute';
 import RouteChangeTracker from './components/RouteChangeTracker';
 import NextGenChatPage from './NextGenChatPage';
+import SeasonalLayer from './components/seasonal/SeasonalLayer';
 
 // Banner component to highlight AI feature
 const AIFeatureBanner: React.FC = () => {
@@ -158,6 +159,8 @@ const AppWithRouter: React.FC = () => {
             {/* Track user activities for notifications - must be inside all providers */}
             <NotificationTracker />
             <div className="min-h-screen bg-white dark:bg-background-primary text-gray-900 dark:text-white flex flex-col">
+              {/* Seasonal theme (Christmas / New Year): switch in src/config/seasonalTheme.ts */}
+              <SeasonalLayer hideBar={isAuthPage} />
               {!isAuthPage && <Header toggleSidebar={toggleSidebar} />}
 
             {/* Hamburger Button - hidden on profile and auth pages */}
@@ -179,7 +182,7 @@ const AppWithRouter: React.FC = () => {
             {/* Main Content */}
             <main
               className={`transition-all duration-300 flex-grow ${
-                isAuthPage ? '' : 'pt-16 pb-16 md:pb-0'
+                isAuthPage ? '' : 'pt-16 pb-16 md:pb-0 season-offset-pad'
               } ${
                 isSidebarOpen && !isProfilePage && !isAuthPage ? 'md:ml-[35vh]' : 'md:ml-0'
               }`}

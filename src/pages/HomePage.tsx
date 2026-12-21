@@ -11,6 +11,7 @@ import SnakeBorder from '../components/SnakeBorder';
 import ServicesSection from '../components/home/ServicesSection';
 import FounderSection from '../components/home/FounderSection';
 import { VIDEO_URLS, POSTER_URLS } from '../config/videoUrls';
+import { SeasonalHeroChip, SeasonalOrnament } from '../components/seasonal/SeasonalLayer';
 import BacktestLeaderboard from '../components/home/BacktestLeaderboard';
 
 
@@ -135,13 +136,14 @@ const HomePage: React.FC = () => {
 
         {/* Elegant Hero Section with AI Feature Buttons */}
         <section className="mb-12 max-w-4xl mx-auto">
-          <div className="relative overflow-hidden rounded-xl bg-white dark:bg-dark-300 shadow-xl border border-gray-200 dark:border-gray-700 backdrop-blur-sm">
+          <div className="season-hero relative overflow-hidden rounded-xl bg-white dark:bg-dark-300 shadow-xl border border-gray-200 dark:border-gray-700 backdrop-blur-sm">
             {/* Galaxy snake border animation */}
             <SnakeBorder />
             {/* Content */}
             <div className="relative py-10 px-6 text-center" style={{ minHeight: '200px', zIndex: 10 }}>
 
 
+              <SeasonalHeroChip />
               <h1 className="text-3xl md:text-4xl font-bold mb-6 flex flex-col sm:flex-row items-center justify-center gap-2 text-gray-900 dark:text-white">
                 <span>Discover the Power of AI in</span>
                 <div className="relative inline-block" style={{ minWidth: '140px', width: '140px' }}>
@@ -173,9 +175,10 @@ const HomePage: React.FC = () => {
                 {/* Welth AI Assistant */}
                 <Link
                   to="/welth-ai-assistant"
-                  className="market-regime-shine group relative flex items-center overflow-hidden bg-white dark:bg-dark-300 hover:bg-purple-50 dark:hover:bg-purple-900/20 border border-purple-300/80 dark:border-purple-600/60 rounded-xl p-4 transition-all duration-300 transform hover:scale-105 hover:shadow-2xl shadow-lg scale-[1.03]"
+                  className="market-regime-shine season-glow group relative flex items-center overflow-hidden bg-white dark:bg-dark-300 hover:bg-purple-50 dark:hover:bg-purple-900/20 border border-purple-300/80 dark:border-purple-600/60 rounded-xl p-4 transition-all duration-300 transform hover:scale-105 hover:shadow-2xl shadow-lg scale-[1.03]"
                   style={{ boxShadow: '0 0 10px 1px rgba(147,51,234,0.13)' }}
                 >
+                  <SeasonalOrnament />
                   {/* "New" badge */}
                   <span className="absolute top-1.5 right-1.5 inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-gradient-to-r from-purple-600 to-indigo-600 text-white leading-none">
                     ✦ New
@@ -193,9 +196,10 @@ const HomePage: React.FC = () => {
                 {/* Welth Market Regime — featured centre button */}
                 <Link
                   to="/ai-screener"
-                  className="market-regime-shine group relative flex items-center overflow-hidden bg-white dark:bg-dark-300 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 border border-indigo-300/80 dark:border-indigo-600/60 rounded-xl p-4 transition-all duration-300 transform hover:scale-105 hover:shadow-2xl shadow-lg scale-[1.03]"
+                  className="market-regime-shine season-glow group relative flex items-center overflow-hidden bg-white dark:bg-dark-300 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 border border-indigo-300/80 dark:border-indigo-600/60 rounded-xl p-4 transition-all duration-300 transform hover:scale-105 hover:shadow-2xl shadow-lg scale-[1.03]"
                   style={{ boxShadow: '0 0 10px 1px rgba(99,102,241,0.13)' }}
                 >
+                  <SeasonalOrnament />
                   <div className="w-12 h-12 rounded-lg bg-gradient-to-r from-indigo-600 to-blue-600 flex items-center justify-center mr-3 group-hover:scale-110 transition-transform duration-300 shadow-md flex-shrink-0">
                     <SparklesIcon className="h-6 w-6 text-white" />
                   </div>
@@ -209,9 +213,10 @@ const HomePage: React.FC = () => {
                 {/* Backtesting */}
                 <Link
                   to="/welth-lab"
-                  className="market-regime-shine group relative flex items-center overflow-hidden bg-white dark:bg-dark-300 hover:bg-green-50 dark:hover:bg-green-900/20 border border-emerald-300/80 dark:border-emerald-600/60 rounded-xl p-4 transition-all duration-300 transform hover:scale-105 hover:shadow-2xl shadow-lg scale-[1.03]"
+                  className="market-regime-shine season-glow group relative flex items-center overflow-hidden bg-white dark:bg-dark-300 hover:bg-green-50 dark:hover:bg-green-900/20 border border-emerald-300/80 dark:border-emerald-600/60 rounded-xl p-4 transition-all duration-300 transform hover:scale-105 hover:shadow-2xl shadow-lg scale-[1.03]"
                   style={{ boxShadow: '0 0 10px 1px rgba(16,185,129,0.13)' }}
                 >
+                  <SeasonalOrnament />
                   {/* "New" badge */}
                   <span className="absolute top-1.5 right-1.5 inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-gradient-to-r from-emerald-500 to-green-500 text-white leading-none">
                     ✦ New
