@@ -13,6 +13,32 @@ import aiScreenerService, {
   AnomalyRecord,
   AIScreenerTimeframe,
 } from '../services/aiScreenerService';
+import { track } from '../services/tracking';
+
+/** Usage tracking for one screen. mode: full | quick | search. */
+const trackAnalyze = (
+  mode: string,
+  timeframe: string,
+  symbols: string[] | undefined,
+  started: number,
+  data?: { regime?: string; total_screened?: number; results?: unknown[] } | null,
+  err?: any
+) =>
+  track('market_regime', 'analyze', {
+    success: !err && (data?.total_screened ?? 1) > 0,
+    error: err ? String(err?.response?.data?.error || err?.message || 'failed').slice(0, 200)
+      : data?.total_screened === 0 ? 'no market data' : undefined,
+    duration_ms: Math.round(performance.now() - started),
+    details: {
+      mode,
+      timeframe,
+      symbols,
+      regime: data?.regime,
+      screened: data?.total_screened,
+      results: Array.isArray(data?.results) ? data!.results!.length : undefined,
+      status: err?.response?.status,
+    },
+  });
 
 /* ─── In-memory screen cache (keyed by timeframe) ──── */
 const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes
@@ -203,6 +229,7 @@ const AIScreenerPage: React.FC = () => {
     if (!hasScreened || loading) return;
 
     const cached = screenCache[timeframe];
+    track('market_regime', 'timeframe_changed', { details: { timeframe } });
     if (cached && Date.now() - cached.timestamp < CACHE_TTL_MS) {
       // Serve from cache instantly
       setScreenData(cached.data);
@@ -222,6 +249,10 @@ const AIScreenerPage: React.FC = () => {
   }, [timeframe]);
 
   /* ── Load regime & VIX on mount ─── */
+  useEffect(() => {
+    track('market_regime', 'page_open');
+  }, []);
+
   useEffect(() => {
     const loadMarketInfo = async () => {
       try {
@@ -254,12 +285,15 @@ const AIScreenerPage: React.FC = () => {
       (async () => {
         setLoading(true);
         setError('');
+        const started = performance.now();
         try {
           const data = await aiScreenerService.quickScreen([cleanSymbol], 10, timeframe);
+          trackAnalyze('search', timeframe, [cleanSymbol], started, data);
           setScreenData(data);
           setHasScreened(true);
           screenCache[timeframe] = { data, timestamp: Date.now() };
         } catch (e: any) {
+          trackAnalyze('search', timeframe, [cleanSymbol], started, null, e);
           setError(e?.response?.data?.error || e.message || 'Quick screen failed');
         } finally {
           setLoading(false);
@@ -274,11 +308,13 @@ const AIScreenerPage: React.FC = () => {
   const runFullScreen = useCallback(async () => {
     setLoading(true);
     setError('');
+    const started = performance.now();
     try {
       const data = await aiScreenerService.runScreen({
         top_n: 50,
         timeframe,
       });
+      trackAnalyze('full', timeframe, undefined, started, data);
       setScreenData(data);
       setHasScreened(true);
       // Store in cache
@@ -297,6 +333,7 @@ const AIScreenerPage: React.FC = () => {
         );
       }
     } catch (e: any) {
+      trackAnalyze('full', timeframe, undefined, started, null, e);
       setError(e?.response?.data?.error || e.message || 'Screening failed');
     } finally {
       setLoading(false);
@@ -314,12 +351,15 @@ const AIScreenerPage: React.FC = () => {
     }
     setLoading(true);
     setError('');
+    const started = performance.now();
     try {
       const data = await aiScreenerService.quickScreen(symbols, 10, timeframe);
+      trackAnalyze('quick', timeframe, symbols, started, data);
       setScreenData(data);
       setHasScreened(true);
       screenCache[timeframe] = { data, timestamp: Date.now() };
     } catch (e: any) {
+      trackAnalyze('quick', timeframe, symbols, started, null, e);
       setError(e?.response?.data?.error || e.message || 'Quick screen failed');
     } finally {
       setLoading(false);
@@ -329,6 +369,7 @@ const AIScreenerPage: React.FC = () => {
   /* ── Stock detail ─── */
   const openDetail = useCallback(async (symbol: string) => {
     setSelectedSymbol(symbol);
+    track('market_regime', 'stock_detail_open', { details: { symbol, timeframe } });
     setDetailLoading(true);
     try {
       const data = await aiScreenerService.getStockDetail(symbol, timeframe);

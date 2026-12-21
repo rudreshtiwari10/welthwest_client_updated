@@ -7,6 +7,7 @@ import {
   SeasonConfig,
 } from '../../config/seasonalTheme';
 import './seasonal.css';
+import { track } from '../../services/tracking';
 
 /**
  * Everything seasonal lives here. Mounted once in App.tsx.
@@ -46,7 +47,13 @@ const PromoBar: React.FC<{ season: SeasonConfig }> = ({ season }) => {
         </div>
       </div>
       <div className="season-bar__cta">
-        <a href={seasonWhatsAppLink()} target="_blank" rel="noopener noreferrer" className="season-bar__btn season-bar__btn--wa">
+        <a
+          href={seasonWhatsAppLink()}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="season-bar__btn season-bar__btn--wa"
+          onClick={() => track('site', 'seasonal_whatsapp_click', { details: { placement: 'top_bar', season: season.key } })}
+        >
           <WhatsAppIcon /> WhatsApp us
         </a>
       </div>
@@ -132,7 +139,13 @@ export const SeasonalHeroChip: React.FC = () => {
   const season = getActiveSeason();
   if (!season) return null;
   return (
-    <a href={seasonWhatsAppLink()} target="_blank" rel="noopener noreferrer" className="season-hero-chip">
+    <a
+      href={seasonWhatsAppLink()}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="season-hero-chip"
+      onClick={() => track('site', 'seasonal_whatsapp_click', { details: { placement: 'hero', season: season.key } })}
+    >
       <span aria-hidden className="season-hero-chip__gift">{season.key === 'christmas' ? '🎁' : '✨'}</span>
       {season.key === 'christmas' ? 'Christmas Gift' : 'New Year Gift'}: FREE 7-day Algo Trading Bot trial
       <span className="season-hero-chip__wa">

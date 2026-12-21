@@ -29,6 +29,7 @@ import AdminReportsPage from './pages/AdminReportsPage';
 import AdminContentPage from './pages/AdminContentPage';
 import AdminSupportTicketsPage from './pages/AdminSupportTicketsPage';
 import AdminActivityLogsPage from './pages/AdminActivityLogsPage';
+import AdminProductAnalyticsPage from './pages/AdminProductAnalyticsPage';
 import AdminCreateTicketPage from './pages/AdminCreateTicketPage';
 import AIScreenerPage from './pages/AIScreenerPage';
 // New SEO/E-E-A-T pages (MD §1–§7)
@@ -204,6 +205,7 @@ const AppWithRouter: React.FC = () => {
                 <Route path="/admin/support-tickets" element={<PrivateRoute><AdminSupportTicketsPage /></PrivateRoute>} />
                 <Route path="/admin/create-ticket" element={<PrivateRoute><AdminCreateTicketPage /></PrivateRoute>} />
                 <Route path="/admin/activity-logs" element={<PrivateRoute><AdminActivityLogsPage /></PrivateRoute>} />
+                <Route path="/admin/product-analytics" element={<PrivateRoute><AdminProductAnalyticsPage /></PrivateRoute>} />
 
                 {/* PUBLIC ROUTES */}
                 <Route path="/stock" element={<StockPage />} />

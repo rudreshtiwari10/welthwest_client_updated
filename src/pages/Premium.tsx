@@ -11,6 +11,7 @@ import { paymentService } from '../services/paymentService';
 import { CheckIcon, SparklesIcon, RocketLaunchIcon, StarIcon } from '@heroicons/react/24/outline';
 import PlanCheckoutModal from '../components/PlanCheckoutModal';
 import { usePageMeta } from '../hooks/usePageMeta';
+import { track } from '../services/tracking';
 
 const Premium: React.FC = () => {
   usePageMeta({
@@ -34,6 +35,7 @@ const Premium: React.FC = () => {
 
   // Fetch plans on mount
   useEffect(() => {
+    track('site', 'pricing_open');
     fetchPlans();
   }, []);
 
@@ -91,6 +93,7 @@ const Premium: React.FC = () => {
       return;
     }
 
+    track('site', 'upgrade_click', { details: { plan_id: planId, duration: selectedDuration, price } });
     // Show checkout modal
     setSelectedPlan({ planId, price });
     setShowCheckoutModal(true);

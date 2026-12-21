@@ -39,6 +39,7 @@ import { RiskStage, RISK_PRESETS } from '../components/backtestIndia/pipeline/st
 import { SizingStage } from '../components/backtestIndia/pipeline/stages/SizingStage';
 import { ExecutionStage } from '../components/backtestIndia/pipeline/stages/ExecutionStage';
 import { AiFillModal } from '../components/backtestIndia/pipeline/AiFillModal';
+import { track } from '../services/tracking';
 
 /* ── Page ────────────────────────────────────────────────────────────── */
 
@@ -202,10 +203,16 @@ const BacktestIndiaPage: React.FC = () => {
     setSettings((s) => ({ ...s, ...p }));
   }, []);
 
+  // Usage tracking: page opened (once per mount).
+  useEffect(() => {
+    track('welth_lab', 'page_open');
+  }, []);
+
   const loadPreset = async (key: string) => {
     if (!key) return;
     try {
       const preset = await backtestIndiaService.preset(key);
+      track('welth_lab', 'preset_selected', { details: { preset: key, strategy: preset.name } });
       setStrategy(preset.strategy);
       setStrategyName(preset.name);
       setSettings((s) => ({ ...s, sizing: preset.sizing, risk: { ...s.risk, ...preset.risk } }));
@@ -226,6 +233,7 @@ const BacktestIndiaPage: React.FC = () => {
    * touched; the rest keep their current values.
    */
   const applyAiFill = (r: AiFillResult) => {
+    track('welth_lab', 'ai_fill_applied', { details: { strategy: r.strategy_name } });
     setStrategy(r.strategy);
     setStrategyName(r.strategy_name);
     setPresetKey(null);
@@ -281,7 +289,20 @@ const BacktestIndiaPage: React.FC = () => {
     setError('');
     setProblems([]);
 
+    // What was run — sent with every run event (no personal data).
+    const runDetails = {
+      strategy: strategyName,
+      preset: presetKey,
+      symbols: settings.symbols,
+      timeframe: settings.timeframe,
+      start: settings.start,
+      end: settings.end,
+      capital: settings.initial_capital,
+      walk_forward: settings.walk_forward,
+    };
+
     if (!isAuthenticated) {
+      track('welth_lab', 'run_blocked', { details: { ...runDetails, reason: 'login_required' } });
       savePendingResume('welth-lab', { settings, strategy, strategyName, presetKey });
       setActiveStage(null);
       setShowLogin(true);
@@ -290,6 +311,7 @@ const BacktestIndiaPage: React.FC = () => {
 
     const check = await backtestIndiaService.validate(strategy).catch(() => null);
     if (check && !check.valid) {
+      track('welth_lab', 'run_invalid', { details: { ...runDetails, problems: check.problems.length } });
       setProblems(check.problems);
       openStage('execution');
       return;
@@ -319,6 +341,7 @@ const BacktestIndiaPage: React.FC = () => {
       });
     });
     setRunning(true);
+    const runStarted = performance.now();
     try {
       // Wait for whichever finishes last: the real response, or the full
       // choreography (config.ts) — a fast backend response never cuts the
@@ -328,6 +351,19 @@ const BacktestIndiaPage: React.FC = () => {
         backtestIndiaService.run(buildRequest()),
         new Promise((resolve) => setTimeout(resolve, RUN_PHASE_TOTAL_MS)),
       ]);
+      const h = result?.headline;
+      track('welth_lab', 'run', {
+        success: true,
+        duration_ms: Math.round(performance.now() - runStarted),
+        details: {
+          ...runDetails,
+          net_cagr: h?.net_cagr,
+          sharpe: h?.sharpe,
+          max_drawdown: h?.max_drawdown,
+          trades: h?.total_trades,
+          confidence: h?.confidence_label,
+        },
+      });
       setReport(result);
       // The transition wipes the whole screen before the results view ever
       // appears — same visual language as the page-entry transition. Wait
@@ -339,6 +375,12 @@ const BacktestIndiaPage: React.FC = () => {
       setView('results');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (e: any) {
+      track('welth_lab', 'run', {
+        success: false,
+        error: `${e?.status || ''} ${e?.message || 'failed'}`.trim(),
+        duration_ms: Math.round(performance.now() - runStarted),
+        details: { ...runDetails, status: e?.status, quota_hit: e?.status === 429 || e?.status === 403 },
+      });
       if (e.status === 401) {
         // Session expired mid-run — same recovery path as the upfront check
         // above: save the config, prompt sign-in, resume automatically after.

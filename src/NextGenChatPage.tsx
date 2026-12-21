@@ -35,6 +35,7 @@ import {
   Filler
 } from 'chart.js';
 import { Line } from 'react-chartjs-2';
+import { track, questionType } from './services/tracking';
 
 ChartJS.register(
   CategoryScale,
@@ -110,6 +111,11 @@ const NextGenChatPage: React.FC = () => {
   const [showIntro, setShowIntro] = useState(true);
   const [showAuthPrompt, setShowAuthPrompt] = useState(false);
 
+  // Usage tracking: page opened (once per mount).
+  useEffect(() => {
+    track('ai_assistant', 'page_open');
+  }, []);
+
   useEffect(() => {
     console.log('[NextGenChatPage] Messages state updated:', messages.length, messages);
   }, [messages]);
@@ -146,7 +152,16 @@ const NextGenChatPage: React.FC = () => {
     const textToSend = (overrideText ?? input).trim();
     if (!textToSend || isLoading) return;
 
+    // Only the question's type and length are tracked — never its text.
+    const msgDetails = {
+      question_type: questionType(textToSend),
+      length: textToSend.length,
+      source: overrideText !== undefined ? 'suggested_or_resumed' : 'typed',
+      new_conversation: !currentSessionId,
+    };
+
     if (!user) {
+      track('ai_assistant', 'message_blocked', { details: { ...msgDetails, reason: 'login_required' } });
       savePendingResume('welth-ai-assistant', { pendingMessage: textToSend });
       setShowAuthPrompt(true);
       return;
@@ -175,7 +190,19 @@ const NextGenChatPage: React.FC = () => {
 
       activityService.trackActivity(activityService.FEATURE_AI_ASSISTANT);
 
+      const sentAt = performance.now();
       const data = await marketService.welthChat(userMessage.text, currentSessionId);
+      track('ai_assistant', 'message_sent', {
+        success: !!data?.response,
+        duration_ms: Math.round(performance.now() - sentAt),
+        details: {
+          ...msgDetails,
+          symbol: data?.symbol,
+          tools_used: Array.isArray(data?.tools_used) ? data.tools_used.length : 0,
+          has_chart: !!data?.chart_base64,
+          response_length: typeof data?.response === 'string' ? data.response.length : 0,
+        },
+      });
 
       if (data.conversation_id) {
         setCurrentSessionId(data.conversation_id);
@@ -220,6 +247,11 @@ const NextGenChatPage: React.FC = () => {
 
     } catch (err: any) {
       console.error('NextGen Chat Error:', err);
+      track('ai_assistant', 'message_sent', {
+        success: false,
+        error: `${err?.response?.status || ''} ${err?.response?.data?.error || err?.message || 'failed'}`.trim(),
+        details: { ...msgDetails, status: err?.response?.status, quota_hit: err?.response?.status === 403 },
+      });
 
       let errorText = 'Sorry, I encountered an error. Please try again later.';
       let displayError = 'An error occurred';
