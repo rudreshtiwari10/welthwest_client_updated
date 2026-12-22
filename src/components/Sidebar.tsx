@@ -786,6 +786,15 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, toggleSidebar, closeSidebar }
                     <i className="fas fa-history mr-3 text-red-600 dark:text-red-400 group-hover:scale-110 transition-transform"></i>
                     <span>Activity Logs</span>
                   </Link>
+
+                  <Link
+                    to="/admin/product-analytics"
+                    onClick={handleNavClick}
+                    className="flex items-center px-3 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-red-50 dark:hover:bg-red-900/20 hover:text-red-600 dark:hover:text-red-400 rounded-lg transition-all group"
+                  >
+                    <i className="fas fa-chart-line mr-3 text-red-600 dark:text-red-400 group-hover:scale-110 transition-transform"></i>
+                    <span>Product Analytics</span>
+                  </Link>
                 </nav>
               </div>
             )}

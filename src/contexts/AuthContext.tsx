@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { authService } from '../services/api';
+import { track } from '../services/tracking';
 
 // Define interfaces
 interface User {
@@ -79,6 +80,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       
       if (response.user) {
         setUser(response.user);
+        track('site', 'login', { details: { method: 'password' } }); // also links earlier visitor activity
       } else {
         throw new Error('Login failed: No user data returned');
       }
@@ -117,6 +119,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         setUser(response.user);
         localStorage.setItem('access_token', response.access_token);
         localStorage.setItem('refresh_token', response.refresh_token);
+        track('site', 'signup', { details: { method: 'email' } });
       } else {
         throw new Error('Registration failed: No user data or tokens returned');
       }
@@ -179,6 +182,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         setUser(response.user);
         localStorage.setItem('access_token', response.access_token);
         localStorage.setItem('refresh_token', response.refresh_token);
+        // Server marks brand-new Google accounts; fall back to plain login.
+        track('site', response.is_new_user ? 'signup' : 'login', { details: { method: 'google' } });
       } else {
         throw new Error('Google login failed: No user data returned');
       }

@@ -6,6 +6,7 @@ import AuthRequiredModal from '../components/AuthRequiredModal';
 import { ResultsView } from '../components/backtestIndia/ResultsView';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { backtestIndiaService as backtestIndia, BacktestReport, LeaderboardCard } from '../services/backtestIndia';
+import { track } from '../services/tracking';
 
 /**
  * Run-only view of a leaderboard strategy. The visitor can run it up to
@@ -27,18 +28,40 @@ const LeaderboardRunPage: React.FC = () => {
   });
 
   useEffect(() => {
+    track('welth_lab', 'leaderboard_open', { details: { leaderboard_id: id } });
+  }, [id]);
+
+  useEffect(() => {
     backtestIndia.leaderboard()
       .then((d) => setCard(d.cards.find((c) => c.id === id) || null))
       .catch(() => setCard(null));
   }, [id]);
 
   const run = async () => {
-    if (!isAuthenticated) { setShowLogin(true); return; }
+    const details = { leaderboard_id: id, strategy: card?.strategy_name, symbols: card?.symbols };
+    if (!isAuthenticated) {
+      track('welth_lab', 'leaderboard_run_blocked', { details: { ...details, reason: 'login_required' } });
+      setShowLogin(true);
+      return;
+    }
     setRunning(true);
     setError('');
+    const started = performance.now();
     try {
-      setReport(await backtestIndia.runLeaderboard(id));
+      const rep = await backtestIndia.runLeaderboard(id);
+      track('welth_lab', 'leaderboard_run', {
+        success: true,
+        duration_ms: Math.round(performance.now() - started),
+        details: { ...details, net_cagr: rep?.headline?.net_cagr, trades: rep?.headline?.total_trades },
+      });
+      setReport(rep);
     } catch (e: any) {
+      track('welth_lab', 'leaderboard_run', {
+        success: false,
+        error: `${e?.status || ''} ${e?.message || 'failed'}`.trim(),
+        duration_ms: Math.round(performance.now() - started),
+        details,
+      });
       if (e?.status === 401) setShowLogin(true);
       else setError(e?.message || 'The strategy could not be run.');
     } finally {
