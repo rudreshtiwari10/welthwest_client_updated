@@ -17,8 +17,7 @@ const PrivacyPolicy: React.FC = () => {
           <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
             Privacy Policy
           </h1>
-        
-            
+          <p className="text-gray-600 dark:text-gray-400">Last updated: 27 December 2026</p>
         </div>
 
         {/* Content */}
@@ -102,6 +101,7 @@ const PrivacyPolicy: React.FC = () => {
               </p>
               <ul className="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-2">
                 <li><strong>Service Providers:</strong> With trusted third-party services that help us operate our platform</li>
+                <li><strong>Advertising Partners:</strong> With Google and other advertising vendors, which may collect data through cookies and similar technologies to show and measure ads (see Section 8.1)</li>
                 <li><strong>Legal Requirements:</strong> When required by law or to protect our rights and safety</li>
                 <li><strong>Business Transfers:</strong> In connection with a merger, acquisition, or sale of assets</li>
                 <li><strong>Consent:</strong> When you explicitly authorize us to share specific information</li>
@@ -173,9 +173,26 @@ const PrivacyPolicy: React.FC = () => {
                 <li><strong>Analytics Cookies:</strong> Help us understand usage patterns</li>
                 <li><strong>Preference Cookies:</strong> Remember your settings and choices</li>
                 <li><strong>Security Cookies:</strong> Protect against fraud and abuse</li>
+                <li><strong>Advertising Cookies:</strong> Used by Google and other third-party vendors to show and measure ads</li>
               </ul>
               <p className="text-gray-700 dark:text-gray-300 mt-4">
                 You can control cookie preferences through your browser settings, though disabling certain cookies may affect platform functionality.
+              </p>
+
+              <h3 className="text-xl font-semibold text-gray-800 dark:text-gray-200 mt-6 mb-3">
+                8.1 Google AdSense and Advertising Cookies
+              </h3>
+              <p className="text-gray-700 dark:text-gray-300 mb-4">
+                We use Google AdSense to show ads on our website, including our news and blog pages.
+              </p>
+              <ul className="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-2">
+                <li>Third-party vendors, including Google, use cookies to serve ads based on your prior visits to our website or other websites.</li>
+                <li>Google's use of advertising cookies enables it and its partners to serve ads to you based on your visit to our site and/or other sites on the Internet.</li>
+                <li>You may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" className="text-primary-600 dark:text-primary-400 underline">Google Ads Settings</a>.</li>
+                <li>You can also opt out of some third-party vendors' use of cookies for personalized advertising by visiting <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" className="text-primary-600 dark:text-primary-400 underline">www.aboutads.info</a>.</li>
+              </ul>
+              <p className="text-gray-700 dark:text-gray-300 mt-4">
+                If you opt out, you may still see ads, but they will not be personalized. Learn more about <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className="text-primary-600 dark:text-primary-400 underline">how Google uses information from sites that use its services</a>.
               </p>
             </section>
 
@@ -192,6 +209,7 @@ const PrivacyPolicy: React.FC = () => {
                 <li><strong>AI Services:</strong> OpenAI, Claude, and other AI model providers</li>
                 <li><strong>Payment Processors:</strong> Razorpay for subscription management</li>
                 <li><strong>Analytics:</strong> Google Analytics for platform insights</li>
+                <li><strong>Advertising:</strong> Google AdSense for showing ads</li>
               </ul>
               <p className="text-gray-700 dark:text-gray-300 mt-4">
                 These services have their own privacy policies, and we encourage you to review them.
