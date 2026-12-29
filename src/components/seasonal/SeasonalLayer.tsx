@@ -146,8 +146,8 @@ export const SeasonalHeroChip: React.FC = () => {
       className="season-hero-chip"
       onClick={() => track('site', 'seasonal_whatsapp_click', { details: { placement: 'hero', season: season.key } })}
     >
-      <span aria-hidden className="season-hero-chip__gift">{season.key === 'christmas' ? '🎁' : '✨'}</span>
-      {season.key === 'christmas' ? 'Christmas Gift' : 'New Year Gift'}: FREE 7-day Algo Trading Bot trial
+      <span aria-hidden className="season-hero-chip__gift">{season.giftIcon}</span>
+      {season.giftLabel}: FREE 7-day Algo Trading Bot trial
       <span className="season-hero-chip__wa">
         <WhatsAppIcon /> WhatsApp
       </span>
@@ -161,7 +161,7 @@ export const SeasonalOrnament: React.FC = () => {
   if (!season) return null;
   return (
     <span className="season-ornament" aria-hidden>
-      {season.key === 'christmas' ? '🎄' : '🎆'}
+      {season.ornament}
     </span>
   );
 };

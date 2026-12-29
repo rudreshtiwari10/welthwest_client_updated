@@ -73,10 +73,10 @@
   background: #25d366;
   color: #fff;
 }
-html[data-season='newyear'] .season-bar__btn.season-bar__btn--wa {
+html:is([data-season='newyear'], [data-season='winter']) .season-bar__btn.season-bar__btn--wa {
   color: #fff;
 }
-html[data-season='newyear'] .season-bar__btn {
+html:is([data-season='newyear'], [data-season='winter']) .season-bar__btn {
   color: #1e3a8a;
 }
 @keyframes season-marquee {
@@ -177,10 +177,6 @@ html.dark .season-particles--snow span {
   background: #fff;
   opacity: 0.55;
 }
-.season-particles--sparkle span {
-  background: radial-gradient(circle, #fde68a 0%, #eab308 60%, transparent 70%);
-  opacity: 0.8;
-}
 @keyframes season-fall {
   0% { transform: translate3d(0, 0, 0); }
   50% { transform: translate3d(14px, 55vh, 0); }
@@ -214,10 +210,6 @@ html.dark .season-particles--snow span {
 }
 .season-hero-chip:hover {
   transform: translateY(-2px) scale(1.02);
-}
-html[data-season='newyear'] .season-hero-chip {
-  background: linear-gradient(90deg, #1e3a8a, #a16207);
-  box-shadow: 0 6px 20px -6px rgba(234, 179, 8, 0.6);
 }
 .season-hero-chip__gift {
   font-size: 15px;
@@ -333,4 +325,99 @@ html[data-season='christmas'] .season-glow {
 
 @media (prefers-reduced-motion: reduce) {
   html[data-season='christmas'] header.fixed::after { animation: none; }
+}
+
+/* ================= Winter look (New Year + Winter) ================= */
+
+/* Snow: icy blue on the light theme (white would vanish), white on dark. */
+html:is([data-season='newyear'], [data-season='winter']) .season-particles span {
+  background: #93c5fd;
+  opacity: 0.75;
+}
+html.dark:is([data-season='newyear'], [data-season='winter']) .season-particles span {
+  background: #fff;
+  opacity: 0.6;
+}
+/* New Year: every fourth flake is a gold sparkle. */
+html .season-particles.season-particles--snow-gold span:nth-child(4n) {
+  background: radial-gradient(circle, #fde68a 0%, #eab308 60%, transparent 70%);
+  opacity: 0.9;
+}
+
+/* Frosty string lights under the navbar (gold bulb becomes icy in Winter). */
+html:is([data-season='newyear'], [data-season='winter']) header.fixed::after {
+  --bulb: #facc15;
+  height: 8px;
+  bottom: -8px;
+  opacity: 1;
+  background:
+    radial-gradient(circle at 12px 5px, #38bdf8 0 3px, transparent 3.5px) 0 0 / 96px 8px repeat-x,
+    radial-gradient(circle at 36px 5px, #bae6fd 0 3px, transparent 3.5px) 0 0 / 96px 8px repeat-x,
+    radial-gradient(circle at 60px 5px, var(--bulb) 0 3px, transparent 3.5px) 0 0 / 96px 8px repeat-x,
+    radial-gradient(circle at 84px 5px, #60a5fa 0 3px, transparent 3.5px) 0 0 / 96px 8px repeat-x,
+    linear-gradient(#64748b, #64748b) 0 1px / 100% 1px no-repeat;
+  filter: drop-shadow(0 0 3px rgba(56, 189, 248, 0.6));
+  animation: season-twinkle 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+html[data-season='winter'] header.fixed::after {
+  --bulb: #a5b4fc;
+}
+
+/* Snow texture over the promo bar. */
+html:is([data-season='newyear'], [data-season='winter']) .season-bar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.4) 1px, transparent 1.5px),
+    radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1.5px);
+  background-size: 34px 18px, 52px 26px;
+  background-position: 0 0, 17px 9px;
+}
+
+/* Snow cap on the hero box, tinted on the light theme so it shows on white. */
+html:is([data-season='newyear'], [data-season='winter']) .season-hero::before {
+  --snow-1: #dbeafe;
+  --snow-2: #bfdbfe;
+  height: 14px;
+  background:
+    radial-gradient(ellipse 22px 10px at 50% 0, var(--snow-1) 98%, transparent) 0 0 / 44px 14px repeat-x,
+    radial-gradient(ellipse 34px 12px at 50% 0, var(--snow-2) 98%, transparent) 22px 0 / 68px 14px repeat-x;
+}
+html.dark:is([data-season='newyear'], [data-season='winter']) .season-hero::before {
+  --snow-1: #fff;
+  --snow-2: #e0f2fe;
+  opacity: 0.85;
+}
+
+/* Frosted corners on the hero box. */
+html:is([data-season='newyear'], [data-season='winter']) .season-hero {
+  background-image:
+    radial-gradient(circle at 0% 100%, rgba(56, 189, 248, 0.16), transparent 42%),
+    radial-gradient(circle at 100% 0%, rgba(99, 102, 241, 0.12), transparent 42%);
+}
+
+/* Hero badge. */
+html:is([data-season='newyear'], [data-season='winter']) .season-hero-chip {
+  background: linear-gradient(90deg, #1e3a8a, #0369a1);
+  box-shadow: 0 6px 22px -4px rgba(56, 189, 248, 0.6);
+  animation: none;
+}
+html[data-season='newyear'] .season-hero-chip {
+  background: linear-gradient(90deg, #1e3a8a, #0369a1 60%, #a16207);
+}
+
+/* Ice stripe along the bottom of each feature button. */
+html:is([data-season='newyear'], [data-season='winter']) .season-glow {
+  border-bottom-width: 0 !important;
+  background-image: linear-gradient(90deg, #38bdf8, #e0f2fe, #60a5fa, #e0f2fe, #38bdf8);
+  background-size: 100% 3px;
+  background-position: bottom;
+  background-repeat: no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:is([data-season='newyear'], [data-season='winter']) header.fixed::after { animation: none; }
 }

@@ -226,7 +226,7 @@ const HomePage: React.FC = () => {
                   </div>
                   <div className="flex-1 min-w-0">
                     <h3 className="font-bold text-gray-900 dark:text-white text-base mb-0.5">Welth Lab</h3>
-                    <p className="text-xs text-gray-600 dark:text-gray-400 line-clamp-1">Backtest yourstrategies</p>
+                    <p className="text-xs text-gray-600 dark:text-gray-400 line-clamp-1">Backtest your strategies</p>
                     <span className="text-[10px] font-semibold text-emerald-500 dark:text-emerald-400">Try it now →</span>
                   </div>
                 </Link>
